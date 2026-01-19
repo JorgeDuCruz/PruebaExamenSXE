@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_partner">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="page">
+                            <h2><t t-esc="o.name"/></h2>
+                            
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <p><strong>Email:</strong> <t t-esc="o.email"/></p>
+                                    <p><strong>Teléfono:</strong> <t t-esc="o.phone"/></p>
+                                    <p><strong>Móvil:</strong> <t t-esc="o.mobile"/></p>
+                                </div>
+                                <div class="col-6">
+                                    <p><strong>Calle:</strong> <t t-esc="o.street"/></p>
+                                    <p><strong>Ciudad:</strong> <t t-esc="o.city"/></p>
+                                    <p><strong>CP:</strong> <t t-esc="o.zip"/></p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

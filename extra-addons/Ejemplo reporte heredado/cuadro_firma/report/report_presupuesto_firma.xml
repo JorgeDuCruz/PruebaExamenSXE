@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_saleorder_firma" inherit_id="sale.report_saleorder_document">
+            
+            <xpath expr="//div[@name='so_total_summary']" position="after">
+                
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <strong>Firma del Cliente:</strong>
+                        <br/><br/><br/>
+                        <div style="border-top: 1px solid black; width: 80%;">
+                            <span t-field="doc.partner_id.name"/>
+                        </div>
+                        <p style="font-size: 10px; color: gray;">
+                            Acepto las condiciones generales de venta.
+                        </p>
+                    </div>
+                </div>
+
+            </xpath>
+        </template>
+    </data>
+</odoo>
