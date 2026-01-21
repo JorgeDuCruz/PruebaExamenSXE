@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_partner">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="page">
+                            <h2><t t-esc="o.name"/></h2>
+
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <t t-foreach="sale.order.order_line.raw_value" t-as="prod">
+                                    <p><strong>Producto:</strong> <t t-esc="prod.product_template_id"/></p>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
