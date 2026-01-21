@@ -6,15 +6,89 @@
                 <t t-call="web.external_layout">
                     <t t-foreach="docs" t-as="o">
                         <div class="page">
-                            <h2><t t-esc="o.name"/></h2>
+                             <!-- TÍTULO -->
+                            <div class="text-center mb-3">
+                                <h2>Orden de Preparación</h2>
+                                <h4>
+                                    <t t-esc="o.name"/>
+                                </h4>
+                            </div>
 
-                            <div class="row mt-4">
+                            <!-- DATOS GENERALES -->
+                            <div class="row mb-4">
                                 <div class="col-6">
-                                    <t t-foreach="o.order_line" t-as="prod">
-                                    <p>
-                                        <strong>Producto:</strong> <t t-esc="prod.product_template_id.name"/>
-                                        <strong> Cantidad:</strong> <t t-esc="prod.product_uom_qty"></t></p>
+                                    <strong>Cliente:</strong><br/>
+                                    <t t-esc="o.partner_id.name"/>
+                                </div>
+                                <div class="col-6 text-right">
+                                    <strong>Fecha:</strong>
+                                    <t t-esc="o.date_order.strftime('%d/%m/%Y')"/>
+                                </div>
+                            </div>
+
+                            <!-- TABLA -->
+                            <table class="table table-bordered"
+                                   style="font-size: 12px; margin-right: 20px;">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 6%; text-align: center;">Check</th>
+                                        <th style="width: 64%;">Producto</th>
+                                        <th style="width: 30%; text-align: right; padding-right: 20px;">
+                                            Cantidad
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.order_line" t-as="line">
+                                        <tr>
+                                            <!-- CHECK -->
+                                            <td style="text-align: center;">
+                                                <span style="
+                                                    border: 1px solid #000;
+                                                    width: 12px;
+                                                    height: 12px;
+                                                    display: inline-block;
+                                                "/>
+                                            </td>
+
+                                            <!-- PRODUCTO -->
+                                            <td>
+                                                <strong>
+                                                    <t t-esc="line.product_template_id.name"/>
+                                                </strong>
+                                                <br/>
+                                                <small>
+                                                    <t t-esc="line.product_id.display_name"/>
+                                                </small>
+
+                                                <t t-if="line.name and line.name != line.product_id.display_name">
+                                                    <br/>
+                                                    <small>
+                                                        <t t-esc="line.name"/>
+                                                    </small>
+                                                </t>
+                                            </td>
+
+                                            <!-- CANTIDAD -->
+                                            <td style="text-align: right; padding-right: 20px;">
+                                                <t t-esc="line.product_uom_qty"/>
+                                                <t t-esc="line.product_uom.name"/>
+                                            </td>
+                                        </tr>
                                     </t>
+                                </tbody>
+                            </table>
+
+                            <!-- FIRMA -->
+                            <div class="row mt-5">
+                                <div class="col-12 text-center">
+                                    <strong>Firma del Operario:</strong>
+                                    <span style="
+                                        display: inline-block;
+                                        width: 200px;
+                                        border-bottom: 1px solid #000;
+                                        margin-left: 10px;
+                                    "></span>
                                 </div>
                             </div>
                         </div>
