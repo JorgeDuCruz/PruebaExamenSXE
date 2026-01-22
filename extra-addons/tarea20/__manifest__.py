@@ -25,6 +25,7 @@ Long description of module's purpose
         # 'security/ir.model.access.csv',
         'report/report_actions.xml',
         'report/report_templates.xml',
+        'report/report_horario.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

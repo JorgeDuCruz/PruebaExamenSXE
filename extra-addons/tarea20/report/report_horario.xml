@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_saleorder_horario" inherit_id="sale.report_saleorder_document">
+
+            <xpath expr="//div[@name='signature']" position="after">
+
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <p style="border-bottom: 1px solid #000;"/>
+                        <br/>
+                        <p style = "font-size: 10px; color: gray;">Aviso Importante: Horario de almacén: Lunes a Viernes de 08:00 a 16:00</p>
+                    </div>
+                </div>
+
+            </xpath>
+        </template>
+    </data>
+</odoo>

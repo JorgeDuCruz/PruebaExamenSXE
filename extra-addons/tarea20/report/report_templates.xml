@@ -28,8 +28,7 @@
                             </div>
 
                             <!-- TABLA -->
-                            <table class="table table-bordered"
-                                   style="font-size: 12px; margin-right: 20px;">
+                            <table class="table table-sm table-bordered mt-4">
                                 <thead>
                                     <tr>
                                         <th style="width: 6%; text-align: center;">Check</th>
@@ -59,15 +58,9 @@
                                                 </strong>
                                                 <br/>
                                                 <small>
-                                                    <t t-esc="line.product_id.display_name"/>
+                                                    <t t-esc="line.product_id.name"/>
                                                 </small>
 
-                                                <t t-if="line.name and line.name != line.product_id.display_name">
-                                                    <br/>
-                                                    <small>
-                                                        <t t-esc="line.name"/>
-                                                    </small>
-                                                </t>
                                             </td>
 
                                             <!-- CANTIDAD -->
