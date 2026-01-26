@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="tarea21_p.list">
+      <field name="name">Tarea21P list</field>
+      <field name="model">tarea21_p.tarea21_p</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="tarea21_p.action_window">
+      <field name="name">Tarea21P window</field>
+      <field name="res_model">tarea21_p.tarea21_p</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="tarea21_p.action_server">
+      <field name="name">Tarea21P server</field>
+      <field name="model_id" ref="model_tarea21_p_tarea21_p"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="Tarea21P" id="tarea21_p.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="tarea21_p.menu_1" parent="tarea21_p.menu_root"/>
+    <menuitem name="Menu 2" id="tarea21_p.menu_2" parent="tarea21_p.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="tarea21_p.menu_1_list" parent="tarea21_p.menu_1"
+              action="tarea21_p.action_window"/>
+    <menuitem name="Server to list" id="tarea21_p" parent="tarea21_p.menu_2"
+              action="tarea21_p.action_server"/>
+-->
+  </data>
+</odoo>

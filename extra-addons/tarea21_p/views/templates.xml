@@ -1,0 +1,55 @@
+<odoo>
+    <data>
+<!--
+        <template id="listing">
+          <ul>
+            <li t-foreach="objects" t-as="object">
+              <a t-attf-href="#{ root }/objects/#{ object.id }">
+                <t t-esc="object.display_name"/>
+              </a>
+            </li>
+          </ul>
+        </template>
+        <template id="object">
+          <h1><t t-esc="object.display_name"/></h1>
+          <dl>
+            <t t-foreach="object._fields" t-as="field">
+              <dt><t t-esc="field"/></dt>
+              <dd><t t-esc="object[field]"/></dd>
+            </t>
+          </dl>
+        </template>
+-->
+        <template id="web_empresas">
+    <t t-call="website.layout">
+        <div class="container mt-4">
+            <h1 class="mb-4">Nuestras Empresas Colaboradoras</h1>
+
+            <div class="row">
+                <t t-foreach="lista_empresas" t-as="empresa">
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="card-title text-primary">
+                                    <span t-esc="empresa.name"/>
+                                </h3>
+
+                                <p class="card-text" t-if="empresa.city">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span t-esc="empresa.city"/>
+                                </p>
+
+                                <p class="text-muted">
+                                    <span t-esc="empresa.email or empresa.phone"/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+        </div>
+    </t>
+</template>
+    </data>
+</odoo>

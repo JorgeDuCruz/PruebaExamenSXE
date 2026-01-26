@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "tarea20",
+    'name': "Tarea21P",
 
     'summary': "Short (1 phrase/line) summary of the module's purpose",
 
@@ -18,14 +18,13 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','sale'],
+    'depends': ['base','website'],
 
     # always loaded
     'data': [
         # 'security/ir.model.access.csv',
-        'report/report_actions.xml',
-        'report/report_templates.xml',
-        'report/report_horario.xml',
+        'views/views.xml',
+        'views/templates.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

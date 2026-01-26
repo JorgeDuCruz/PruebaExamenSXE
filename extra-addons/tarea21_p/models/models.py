@@ -3,9 +3,9 @@
 # from odoo import models, fields, api
 
 
-# class mi_modulo(models.Model):
-#     _name = 'mi_modulo.mi_modulo'
-#     _description = 'mi_modulo.mi_modulo'
+# class tarea21_p(models.Model):
+#     _name = 'tarea21_p.tarea21_p'
+#     _description = 'tarea21_p.tarea21_p'
 
 #     name = fields.Char()
 #     value = fields.Integer()
