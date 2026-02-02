@@ -1,0 +1,85 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="examen_sxe.list">
+      <field name="name">ExamenSXE list</field>
+      <field name="model">examen_sxe.examen_sxe</field>
+      <field name="arch" type="xml">
+        <list name="Estudiantes y proyectos">
+          <field name="name"/>
+          <field name="last_name"/>
+          <field name="project"/>
+          <field name="tutor"/>
+          <field name="horas_dia"/>
+          <field name="horas_mes"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="examen_sxe.form" model="ir.ui.view">
+        <field name="name">ExamenSXE form</field>
+        <field name="model">examen_sxe.examen_sxe</field>
+        <field name="arch" type="xml">
+            <form string="Estudiante de FP">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="project"/>
+                            <field name="tutor"/>
+                            <field name="horas_mes"/>
+                        </group>
+                        <group>
+                            <field name="last_name"/>
+                            <field name="horas_dia"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="examen_sxe.action_window">
+      <field name="name">Estudiantes y proyectos</field>
+      <field name="res_model">examen_sxe.examen_sxe</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- server action to the one above -->
+
+    <record model="ir.actions.server" id="examen_sxe.action_server">
+      <field name="name">ExamenSXE server</field>
+      <field name="model_id" ref="model_examen_sxe_examen_sxe"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+
+
+    <!-- Top menu item -->
+
+    <menuitem name="Proyectos" id="examen_sxe.menu_root"/>
+
+    <!-- menu categories -->
+
+    <menuitem name="Estudiantes" id="examen_sxe.menu_1" parent="examen_sxe.menu_root"/>
+
+
+    <!-- actions -->
+
+    <menuitem name="List" id="examen_sxe.menu_1_list" parent="examen_sxe.menu_1"
+              action="examen_sxe.action_window"/>
+
+
+  </data>
+</odoo>

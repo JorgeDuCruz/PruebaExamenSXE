@@ -11,7 +11,7 @@ services:
       - USER=odoo
       - PASSWORD=myodoo
     volumes:
-      - odoo-21:/var/lib/odoo
+      - odoo-px:/var/lib/odoo
       - ./helconfig:/etc/odoo
       - ./extra-addons:/mnt/extra-addons
   mydb:
@@ -22,7 +22,7 @@ services:
       - POSTGRES_PASSWORD=myodoo
       - POSTGRES_USER=odoo
     volumes:
-      - db-odoo-21:/var/lib/postgresql/data
+      - db-odoo-px:/var/lib/postgresql/data
 
   pgAdmin:
     image: dpage/pgadmin4
@@ -36,7 +36,10 @@ services:
       - PGADMIN_DEFAULT_PASSWORD=sxe_password_example
 
 volumes:
-  db-odoo-21:
-  odoo-21:
+  db-odoo-px:
+  odoo-px:
 
 # rej6-rbje-6wbu
+
+#UPDATE public.res_partner SET street = REPLACE(street,'Rd','Road')
+#WHERE street like '%Rd%'
